@@ -9,14 +9,14 @@ on:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build AiMonitor
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup JDK 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,8 +27,15 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      - name: Check project structure
+        run: |
+          echo "=== Project files ==="
+          find . -maxdepth 4 -type f | sort
+          echo "=== Gradle projects ==="
+          gradle projects
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
